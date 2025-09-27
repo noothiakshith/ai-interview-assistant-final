@@ -33,6 +33,19 @@ const useInterviewFlow = () => {
     startInterview();
   }, [activeInterview.status, activeInterview.name]);
 
+  useEffect(() => {
+    const checkAndCompleteInterview = async () => {
+      if (activeInterview.answers.length >= 6 && activeInterview.status === 'in-progress') {
+        setIsLoading(true);
+        const summary = await getAISummary(activeInterview);
+        setMessages(prev => [...prev, { sender: 'ai', text: 'Thank you! The interview is now complete.' }]);
+        completeInterview(summary);
+        setIsLoading(false);
+      }
+    };
+    checkAndCompleteInterview();
+  }, [activeInterview, completeInterview]);
+
 
   /**
    * Handles submitting an answer and fetching the NEXT question.
@@ -61,12 +74,7 @@ const useInterviewFlow = () => {
       
       setCurrentQuestion(nextQuestion);
       setMessages(prev => [...prev, { sender: 'ai', text: nextQuestion.text }]);
-    } else {
-      const finalInterviewData = { ...activeInterview, answers: [...activeInterview.answers, answerData], score: activeInterview.score + evaluation.score };
-      const summary = await getAISummary(finalInterviewData);
-      setMessages(prev => [...prev, { sender: 'ai', text: "Thank you! The interview is now complete." }]);
-      completeInterview(summary);
-    }
+    } 
 
     // --- STEP 4: Unlock the UI ---
     setIsLoading(false);
