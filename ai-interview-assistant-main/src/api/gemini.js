@@ -44,7 +44,7 @@ export async function generateDynamicQuestion(index, existingQuestions) {
   const prompt = `
     You are a Senior Staff Engineer conducting an interview for a Full Stack (React/Node.js) role.
     Your task is to generate a single, ${difficulty}-level interview question.
-    The question should test practical application and deep understanding, not just trivia.
+    The question should test practical application and deep understanding, not just trivia, which can be answered under 120 seconds that kind of quesionts.
     
     Ensure the question is substantially different from these already asked questions:
     <ALREADY_ASKED>
